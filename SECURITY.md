@@ -1,18 +1,28 @@
-# Reporting a security concern
+# Report a security concern privately
 
-If you joined a private test, reply directly to the person who invited you. Check the recipients and avoid group replies. For public access, use **Security → Report a vulnerability** if the option is available on [the project security page](https://github.com/Techietal/mcpedge-cli/security). Otherwise ask a maintainer for a confidential channel without sharing details. Do not include findings in issues, pull requests or shared chats.
+**Private beta participants** — Reply directly to the individual who invited you. Check that only that person will receive the message. If the invitation was sent to a group or came from an automated address, ask the organizer for a one-to-one conversation without describing the problem.
 
-Use the subject “MCPedge confidential report”. Provide the version, platform, affected command, suspected impact and a minimal synthetic example if safe. Say whether unintended data exposure or a tool invocation occurred. Omit secrets, personal details, private endpoints, raw requests and reports. Agree on a secure exchange before sharing sensitive evidence.
+**After public launch** — Sign in to GitHub and open [MCPedge security](https://github.com/Techietal/mcpedge-cli/security). Choose **Report a vulnerability** if available. If the button is missing, ask for a private contact without disclosing any details. Never put a finding in an issue, pull request, discussion, CI log, shared chat or beta feedback form.
 
-Stop the affected test. If a real credential was exposed, notify its owner and follow the owner's revocation procedure. Never test someone else's service.
+## First message
+
+Use the subject **MCPedge confidential report**. For a direct reply you can start with this short message.
+
+> I noticed a possible security problem in MCPedge. Please confirm that this conversation is private and tell me how to share a sanitized example.
+
+Wait for confirmation before sharing details by direct message. In a confirmed private channel or the GitHub vulnerability form, include only what is needed.
+
+- MCPedge version, operating system and affected command
+- Expected behavior, observed behavior and possible impact
+- Whether data left the intended environment or a tool ran unexpectedly
+- Minimal reproduction using invented names, dummy values and an authorized test system
+
+Do not send credentials, private URLs, personal paths, raw traces, diagnostic reports or screenshots. Agree on a secure exchange first if sensitive evidence is essential. Stop the affected test. If a credential was exposed, notify its owner privately and follow the owner's revocation procedure.
 
 ## Maintainer response
 
-- Confirm receipt privately and restrict access to the people handling the report. Keep names and details out of normal tracking.
-- Reproduce with synthetic fixtures in isolation. Prioritize credential exposure, unexpected tool calls and unintended network requests. Pause affected package distribution while assessing impact.
-- Test the fix and a regression case. Coordinate any notification with affected owners and the reporter before disclosure. Close the loop privately.
-- During the beta, assess the current candidate first. Older builds have no guaranteed backports. Before public launch establish and test a private reporting route that works without an invitation.
+1. Acknowledge privately. Confirm the audience and restrict access to the people handling the report. Keep identifying details out of normal issue tracking.
+2. Prioritize credential exposure, unintended requests and unexpected tool execution. Pause affected distribution while assessing impact. Reproduce only with synthetic fixtures in isolation.
+3. Review the fix and a regression case privately. Coordinate notifications with affected owners and the reporter. Close the loop privately before any public disclosure.
 
-## Safe use
-
-Inspect configuration files before enabling live checks. Keep tokens in environment variables. Only invoke a tool when it is authorized and safe to repeat. Reports may contain internal names and notes. Read [release safety](RELEASE-SAFETY.md) before distributing anything.
+The current beta is the primary supported build. Older versions have no guaranteed backports. Before using live mode, inspect the configuration, keep tokens in environment variables and use only authorized tools that are safe to repeat.

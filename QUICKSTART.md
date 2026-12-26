@@ -2,6 +2,8 @@
 
 Find where an MCP tool disappears, restore the example catalog and verify the repair. Everything in this walkthrough runs locally with synthetic data. You need neither a server nor credentials.
 
+**Security concern?** Read [SECURITY.md](SECURITY.md) before sharing anything. If you joined a private beta, reply only to your inviter. Keep findings out of issues and group messages.
+
 ## Get the package
 
 If you already extracted the native ZIP, skip to **Run the demo**.

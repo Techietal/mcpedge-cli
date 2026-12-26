@@ -55,3 +55,17 @@ to the dependency inventory and embedded sources on each upgrade.
   upstream notices and executable paths. Keep real customer or operator data out.
 - Record all native job results and the advisory check for the exact commit. A successful
   local packaging test alone does not clear these checks.
+
+## Confidential reporting at launch
+
+While private, use a one-to-one reply to the beta inviter. Before inviting testers, confirm that the invitation accepts direct replies and that a maintainer monitors that channel. Do not collect security details in issue templates or pilot feedback.
+
+From the repository root, run `python3 scripts/security_reporting.py` with an authenticated GitHub CLI. The default is read-only. Exit 0 means enabled, 1 means disabled on a public repository and 2 means private or unverified. The helper has no visibility-changing operation. Never use it in an untrusted pull request with privileged credentials.
+
+After separately approved publication and before announcing the release:
+
+1. A repository administrator runs `python3 scripts/security_reporting.py --enable`. The helper checks the repository identity and public visibility, enables reporting only if needed and reads the setting back. Stop if the result is unverified.
+2. From a signed-in non-maintainer account, confirm that **Security → Report a vulnerability** opens the private form. Do not submit a synthetic vulnerability. Verify that the issue chooser routes security questions to the policy.
+3. Confirm who monitors incoming advisories and check notification settings. If reporting is unavailable, hold the announcement until a tested confidential route is in place.
+
+[GitHub reporting instructions](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)

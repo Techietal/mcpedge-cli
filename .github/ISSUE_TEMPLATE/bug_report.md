@@ -4,7 +4,9 @@ about: Reproduce a diagnostic or installation problem with synthetic data
 title: "[Bug] "
 ---
 
-For a security concern, stop here and follow SECURITY.md. Do not attach raw reports, logs, real tool lists, endpoints, tokens or personal paths.
+**Security concern?** [Follow the private reporting instructions](https://github.com/Techietal/mcpedge-cli/blob/main/SECURITY.md). Do not describe it here.
+
+Do not attach raw reports, logs, real tool lists, endpoints, tokens or personal paths.
 
 ## Environment
 

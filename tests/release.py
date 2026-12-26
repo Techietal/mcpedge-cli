@@ -26,6 +26,7 @@ def main():
         raise SystemExit('CLI and package versions differ')
     if os.environ.get('GITHUB_ACTIONS') == 'true' and target == 'linux-x64':
         subprocess.run([sys.executable, 'tests/advisories.py'], check=True)
+    subprocess.run([sys.executable, 'tests/security_reporting.py'], check=True)
     for suite in ['privacy', 'check', 'baseline', 'oauth', 'latency', 'report', 'diagnose', 'performance', 'verification', 'protocol', 'access']:
         args = ['tests/archive'] if suite == 'check' else []
         subprocess.run([sys.executable, f'tests/{suite}.py', exe, *args], check=True)
@@ -42,6 +43,9 @@ def package_binary(exe, version, target):
                 raise ValueError('Local path in binary. Rebuild with tests/private_build.py')
     legal = notices()
     manifest = tomllib.loads(Path('Cargo.toml').read_text(encoding='utf-8'))['package']
+    security = Path('SECURITY.md').read_bytes()
+    if not security.strip():
+        raise ValueError('Missing security reporting instructions')
     legal['LICENSE'] = Path('LICENSE').read_bytes()
     if manifest.get('license') != 'MIT' or b'Copyright (c) 2026 Techietal' not in legal['LICENSE']:
         raise ValueError('Review project license before packaging')
@@ -51,6 +55,7 @@ def package_binary(exe, version, target):
     with zipfile.ZipFile(package, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr(zipfile.ZipInfo.from_file(exe, exe.name), binary,
                    compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr('SECURITY.md', security)
         for name, data in legal.items():
             z.writestr(name, data)
         z.write('QUICKSTART.md', 'README.md')
@@ -65,6 +70,8 @@ def package_binary(exe, version, target):
         for name, data in legal.items():
             if z.read(name) != data:
                 raise ValueError('Archive notice mismatch')
+        if z.read('SECURITY.md') != security:
+            raise ValueError('Security policy mismatch')
         if z.testzip() or z.read(exe.name) != exe.read_bytes():
             raise SystemExit('Archive verification failed')
     digest = hashlib.sha256(package.read_bytes()).hexdigest()

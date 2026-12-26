@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security concern privately
+    url: https://github.com/Techietal/mcpedge-cli/blob/main/SECURITY.md
+    about: Read the confidential reporting instructions. Never include a security finding in an issue.

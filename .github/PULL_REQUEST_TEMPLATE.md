@@ -1,3 +1,5 @@
+**Security concern?** [Follow the private reporting instructions](https://github.com/Techietal/mcpedge-cli/blob/main/SECURITY.md). Do not describe it here.
+
 ## Problem and change
 
 Describe the operator-visible effect and link a sanitized reproduction if applicable.
