@@ -425,7 +425,7 @@ The integration runner checks the executable against live synthetic fixtures and
 For published versions, choose a matching ZIP and checksum from [GitHub Releases](https://github.com/Techietal/mcpedge-cli/releases). CI artifacts are temporary.
 
 
-The [native CI template](ci/native.yml.example) defines formatting, unit tests and the CLI and privacy suites on Linux x64, Windows x64 and Apple silicon macOS. When installed as a GitHub Actions workflow, it retains native ZIPs and SHA-256 files for 14 days. If using an Actions artifact, extract the outer archive and verify the inner ZIP before extracting it with the examples.
+The [native CI workflow](.github/workflows/ci.yml) runs formatting, unit tests and the CLI and privacy suites on Linux x64, Windows x64 and Apple silicon macOS. GitHub Actions retains native ZIPs and SHA-256 files for 14 days. If using an Actions artifact, extract the outer archive and verify the inner ZIP before extracting it with the examples.
 
 - Linux users can run `sha256sum -c *.zip.sha256`.
 - macOS users can run `shasum -a 256 -c *.zip.sha256`.

@@ -7,7 +7,7 @@ Inspect every file before sharing it. Never submit live credentials in a bug rep
 
 ## Native test matrix
 
-The [native CI template](ci/native.yml.example) is inactive in its template location. Review the pinned actions and repository permissions before activation. An authorized maintainer can install it as `.github/workflows/ci.yml` in a reviewed change. Check all three platforms on the intended release commit. Only use artifacts from a verified run.
+The [native CI workflow](.github/workflows/ci.yml) runs on pushes to main and feature branches, pull requests to main and manual dispatch. Check all three platforms on the intended release commit. Only use artifacts from a verified run.
 
 ## Candidate checks
 
@@ -23,7 +23,7 @@ python3 tests/release.py target/release linux-x64
 ~~~
 
 Use the native package target (linux-x64, windows-x64 or macos-arm64) and the .exe
-suffix for Windows. The template repeats the remapped build before running the suites. The Linux
+suffix for Windows. The workflow repeats the remapped build before running the suites. The Linux
 CI job checks OSV for exact public crates.io names and versions from Cargo.lock. It
 excludes the workspace package. A missing response, incomplete results or advisory
 requires review. Check that job before distributing any platform. A green job cannot
