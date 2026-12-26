@@ -1,8 +1,22 @@
 # MCPedge
 
-**Find where an MCP deployment starts behaving differently.** Compare tool discovery, permissions, responses and progress delivery across checkpoints with a local Rust CLI.
+**Which MCP tool disappeared, and where?** MCPedge is a Rust CLI that compares what Model Context Protocol servers advertise across routes and identities. It also checks responses and progress delivery, then verifies repairs against the same policy.
 
-[Quick start](QUICKSTART.md) · [Sample HTML report](docs/missing-search.html) · [How it works](docs/architecture.md) · [Contribute](CONTRIBUTING.md)
+[Download v0.3.0-beta.1](https://github.com/Techietal/mcpedge-cli/releases/tag/v0.3.0-beta.1) · [Quick start](QUICKSTART.md) · [Live case study](docs/permission-change.md) · [Sample HTML report](docs/missing-search.html) · [How it works](docs/architecture.md)
+
+## Install the beta
+
+Download your platform ZIP and matching `.zip.sha256` from the release. [Verify the checksum and extract the ZIP](QUICKSTART.md#get-the-package) before running it. The binaries are unsigned. Stop if verification fails or your OS blocks execution.
+
+| Platform | Download | Validation |
+|---|---|---|
+| macOS Apple silicon | [ZIP](https://github.com/Techietal/mcpedge-cli/releases/download/v0.3.0-beta.1/mcpedge-0.3.0-beta.1-macos-arm64.zip) · [SHA-256](https://github.com/Techietal/mcpedge-cli/releases/download/v0.3.0-beta.1/mcpedge-0.3.0-beta.1-macos-arm64.zip.sha256) | CI and maintainer testing against a live MCP server |
+| Linux x64 | [ZIP](https://github.com/Techietal/mcpedge-cli/releases/download/v0.3.0-beta.1/mcpedge-0.3.0-beta.1-linux-x64.zip) · [SHA-256](https://github.com/Techietal/mcpedge-cli/releases/download/v0.3.0-beta.1/mcpedge-0.3.0-beta.1-linux-x64.zip.sha256) | CI passed, manual testing pending |
+| Windows x64 | [ZIP](https://github.com/Techietal/mcpedge-cli/releases/download/v0.3.0-beta.1/mcpedge-0.3.0-beta.1-windows-x64.zip) · [SHA-256](https://github.com/Techietal/mcpedge-cli/releases/download/v0.3.0-beta.1/mcpedge-0.3.0-beta.1-windows-x64.zip.sha256) | Experimental. CI passed, manual testing pending |
+
+## A live permission change
+
+On Atlas Research MCP, a temporary read grant changed one client’s catalog from five tools to six. Removing the grant returned it to five. MCPedge identified `list_documents` as missing against the six-tool baseline. [Replay the comparison offline](docs/permission-change.md#replay-the-comparison-offline) to see why the original five-tool baseline still passed.
 
 ## Where did `search` go?
 
@@ -18,7 +32,7 @@ The first observed loss is **between middleware and the public route**. Compare 
 
 ## Try it offline
 
-Use the [native package instructions](QUICKSTART.md) or build from source below. From the extracted folder, run the following in Bash. PowerShell users can follow the quick start.
+From the extracted folder, run this in Bash. For PowerShell, follow the [Windows walkthrough](QUICKSTART.md#diagnose-and-verify-a-repair).
 
 ~~~bash
 ./mcpedge diagnose --config examples/contracts/availability.toml
@@ -30,7 +44,7 @@ The offline examples need no account, model or server. Live discovery contacts t
 
 ## Participate
 
-- [Report a bug](.github/ISSUE_TEMPLATE/bug_report.md) using synthetic data or [propose a feature](.github/ISSUE_TEMPLATE/feature_request.md).
+- [Report a bug](https://github.com/Techietal/mcpedge-cli/issues/new?template=bug_report.md) using synthetic data or [propose a feature](https://github.com/Techietal/mcpedge-cli/issues/new?template=feature_request.md).
 - [Contribute a change](CONTRIBUTING.md) and review the [code of conduct](CODE_OF_CONDUCT.md).
 - [Report security concerns privately](SECURITY.md). Keep real traces and reports out of issues.
 
