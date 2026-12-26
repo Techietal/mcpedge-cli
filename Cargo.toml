@@ -1,0 +1,17 @@
+[package]
+name = "mcpedge"
+version = "0.3.0-beta.1"
+edition = "2021"
+publish = false
+license = "MIT"
+repository = "https://github.com/Techietal/mcpedge-cli"
+description = "Compare MCP tool behavior and progress delivery across two routes"
+[dependencies]
+serde_json = "1"
+url = "2"
+ureq = {version="2.12", default-features=false, features=["tls"]}
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "std"] }
+serde = { version = "1.0.230", features = ["derive"] }
+base64 = "0.22"
+[profile.release]
+strip=true

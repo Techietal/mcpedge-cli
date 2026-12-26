@@ -1,0 +1,17 @@
+/target
+/mcpedge
+__pycache__/
+.DS_Store
+
+/dist/
+
+# Local credentials, reports and participant material
+.env
+.env.*
+*.pem
+*.key
+/captures/
+/reports/
+/beta/
+/scorecard.csv
+/participants/

@@ -1,0 +1,15 @@
+version = 1
+check = "availability"
+baseline = "policy.json"
+
+[[checkpoint]]
+name = "origin"
+catalog = "full.json"
+
+[[checkpoint]]
+name = "middleware"
+catalog = "full.json"
+
+[[checkpoint]]
+name = "public"
+catalog = "reduced.json"

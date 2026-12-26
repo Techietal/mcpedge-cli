@@ -1,0 +1,29 @@
+version = 1
+check = "access"
+protocol = "modern"
+
+[[profile]]
+name = "contributor"
+expect = "catalog"
+required = ["read", "publish"]
+
+[[profile]]
+name = "reader"
+expect = "catalog"
+required = ["read"]
+forbidden = ["publish"]
+
+[[profile]]
+name = "anonymous"
+anonymous = true
+expect = "401"
+
+[[checkpoint]]
+name = "origin"
+url_env = "ORIGIN_URL"
+tokens = { contributor = "ORIGIN_WRITER", reader = "ORIGIN_READER" }
+
+[[checkpoint]]
+name = "gateway"
+url_env = "GATEWAY_URL"
+tokens = { contributor = "GATEWAY_WRITER", reader = "GATEWAY_READER" }

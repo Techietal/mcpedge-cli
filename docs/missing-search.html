@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>MCPedge · Where did search go? · MCPedge</title><style>*{box-sizing:border-box}
+:root{--ink:#16243b;--muted:#536480;--line:#dce3ec;--blue:#3856c8;--teal:#007565;--red:#af3728;--paper:#f3f6fa}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main,.wrap{width:min(1100px,92%);margin:auto}
+header{background:#10223d;color:white;position:relative;overflow:hidden}
+.wrap{position:relative;padding:25px 0 68px}
+.brand,.row,.legend,.foot,.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand,.head,.foot{justify-content:space-between}
+.logo{font-size:21px;font-weight:720;letter-spacing:-.8px}
+.logo b{color:#72ead0}
+.logo svg{vertical-align:middle;margin-right:9px}
+.eyebrow,small,th,.tag,.num,.index{font:600 11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1.05px;text-transform:uppercase}
+.brand small{color:#c5d4ed}
+.hero{position:relative;margin-top:38px}
+.eyebrow{color:#76e4cc}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4.6vw,54px);letter-spacing:-.045em;line-height:1.13;margin:9px 0 12px;max-width:76%}
+.hero p{color:#ccdaee;max-width:70%;font-size:16px}
+.motif{position:absolute;width:29%;right:-1%;top:8%;opacity:.9}
+nav{position:relative;margin:-37px auto 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:14px}
+a{color:inherit;text-decoration:none}
+nav a,section{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 8px #16243b05}
+nav a{padding:19px 22px;display:flex;flex-direction:column;gap:6px}
+nav a:hover,nav a:focus{border-color:var(--blue);box-shadow:0 5px 14px #203b8020}
+nav strong{font-size:19px;letter-spacing:-.55px}
+nav .index{color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+nav .index b{font-size:16px;color:var(--blue)}
+.tag{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;border-radius:20px;padding:5px 10px;letter-spacing:.45px}
+.tag:before{content:"";height:7px;width:7px;border-radius:50%;background:currentColor}
+.bad{color:var(--red);background:#ffede8}
+.ok{color:var(--teal);background:#e0f7ef}
+.warn{color:#865210;background:#fff1d7}
+.lab{color:#424eac;background:#eceeff}
+section{padding:clamp(17px,3vw,34px);margin-bottom:22px;scroll-margin:14px}
+section:target{border-color:#9aaefb}
+.num{background:#edf1ff;color:var(--blue);border-radius:9px;padding:8px 10px;font-size:13px}
+h2{font-size:clamp(21px,2.8vw,29px);letter-spacing:-.8px;line-height:1.15}
+h3{font-size:17px;margin:22px 0 10px;letter-spacing:-.25px}
+p{color:var(--muted);margin-top:10px}
+.note{max-width:90ch}
+.flow{display:grid;grid-template-columns:130px 40px minmax(0,1fr);align-items:center;margin-top:20px}
+.flow>strong{background:#142945;color:white;border-radius:10px;padding:13px;text-align:center}
+.branch{height:50%;border:2px solid #a2b2ce;border-right:none;border-radius:8px 0 0 8px;margin-left:49%;position:relative}
+.branch:before{content:"";position:absolute;right:100%;top:50%;width:100%;border-top:2px solid #a2b2ce}
+.lane{display:grid;grid-template-columns:65px minmax(35px,1fr) 110px 105px;gap:15px;align-items:center;padding:14px 16px;border-radius:10px;background:#f5f7fb}
+.lane+.lane{margin-top:9px}
+.track{height:10px;background:#dae1ec;border-radius:5px;overflow:hidden}
+.track b{display:block;height:100%;background:var(--blue);border-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+code{font:13px ui-monospace,Menlo,monospace;background:#f0f3f9;padding:6px 9px;border-radius:6px}
+.advice{margin-top:22px;border-left:3px solid #5775dd;background:#f2f5ff;padding:14px 18px;color:#263961;border-radius:0 9px 9px 0}
+.advice strong{display:block;color:var(--blue);margin-bottom:4px}
+.scroll{overflow:auto;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}
+td,th{padding:12px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted);background:#f4f6fa;letter-spacing:.4px}
+td:first-child{font-weight:600}
+td.hot{color:var(--red);font-weight:700}
+.chart{margin:18px 0;border:1px solid var(--line);padding:17px;border-radius:12px}
+.legend{font-size:13px;color:var(--muted);gap:20px}
+.legend span:before{content:"";display:inline-block;background:var(--blue);width:10px;height:10px;margin-right:6px;border-radius:2px}
+.legend span+span:before,.bar i{background:#95d9ce}
+.barrow{display:grid;grid-template-columns:190px 1fr 140px;gap:12px;align-items:center;margin-top:16px;font-size:14px}
+.bar{background:repeating-linear-gradient(to right,#e4e9f1 0 1px,transparent 1px 25%);height:21px;display:grid;align-content:center;gap:3px}
+.bar b,.bar i{height:8px;display:block;border-radius:0 4px 4px 0}
+.bar b{background:var(--blue)}
+.barrow>span:last-child{text-align:right}
+details{border-top:1px solid var(--line);margin-top:20px}
+summary{padding-top:15px;cursor:pointer;color:var(--blue);font-weight:600}
+.foot{margin:28px 0 50px;color:var(--muted);font-size:13px}
+.foot a{color:var(--blue)}
+@media(max-width:740px){
+.motif,.branch,.flow>strong{display:none}
+h1,.hero p{max-width:100%}
+.wrap{padding:16px 0 53px}.hero{margin-top:20px}
+nav{gap:8px;margin-bottom:14px}nav a{padding:13px 16px}
+.flow{display:block}.lane{grid-template-columns:1fr 1fr;gap:7px}.lane .track{grid-row:2;grid-column:span 2}
+.barrow{grid-template-columns:1fr auto;gap:4px}.bar{grid-row:2;grid-column:span 2}
+td:first-child,th:first-child{position:sticky;left:0;background:white;white-space:normal;max-width:130px}
+td,th{padding:9px 6px}.brand small{font-size:10px}
+}
+@media print{
+@page{margin:12mm;size:A4 landscape}
+body{background:white;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+nav,.motif,.foot a,details{display:none}
+.wrap{padding:10px 0}.hero{margin-top:8px}h1{font-size:29px}
+main,.wrap{width:100%}section{padding:15px;box-shadow:none;break-before:page}section:first-child{break-before:auto}
+.scroll{overflow:visible}td,th{padding:6px;font-size:11px}
+.chart{margin:8px 0;padding:10px}.barrow{margin-top:6px}
+}
+</style></head><body id="top"><header><div class="wrap">
+ <div class="brand"><div class="logo"><svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true"><path d="M2 19 10 5l6 10L22 5l8 14" fill="none" stroke="turquoise" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg>MCP<b>edge</b></div><small>Offline report　/　v0.3.0-beta.1</small></div>
+ <div class="hero"><svg class="motif" viewBox="0 0 320 125" aria-hidden="true"><g fill="none" stroke-width="2"><path stroke="slateblue" d="M5 80H65L103 42H211L250 81H320 M5 92H75L113 54H201L240 93H320 M5 104H85L123 66H191L230 105H320"/><path stroke="turquoise" d="M5 30H65L101 66H191L235 22H320"/></g><g fill="turquoise"><circle cx="65" cy="30" r="5"/><circle cx="191" cy="66" r="6"/><circle cx="235" cy="22" r="5"/></g></svg>
+ <div class="eyebrow">MCP diagnostics</div><h1>MCPedge · Where did search go?</h1><p>Synthetic example · Tool availability across three checkpoints</p></div></div></header><main><nav aria-label="Results"><a href='#s1'><span class='index'>01 / Before repair<b>↘</b></span><strong>tools/list</strong><span class='tag bad'>Difference</span></a><a href='#s2'><span class='index'>02 / After repair<b>↘</b></span><strong>2 resolved · 0 persistent · 0 new</strong><span class='tag ok'>fixed</span></a></nav><section id='s1'><div class='head'><div class='row'><span class='num'>01</span><h2>Before repair</h2></div><span class='tag bad'>Difference</span></div><p><strong>middleware → public · regression</strong></p><div class='scroll' tabindex='0'><table><thead><tr><th scope='col'>Checkpoint</th><th scope='col'>Source</th><th scope='col'>Status</th><th scope='col'>Observation</th></tr></thead><tbody><tr><td>origin</td><td>capture</td><td>pass</td><td>2 tools · 0 short · 0 required missing</td></tr><tr><td>middleware</td><td>capture</td><td>pass</td><td>2 tools · 0 short · 0 required missing</td></tr><tr><td>public</td><td>capture</td><td>fail</td><td>1 tools · 1 short · 1 required missing</td></tr></tbody></table></div><h3>public / missing search, tool count below minimum</h3><p>1 advertised, minimum 2, 1 required names absent</p><p><strong>Possible explanation</strong> The downstream path may filter the catalog or use a different identity.</p><p><strong>Alternative</strong> A different profile, account scope or outdated baseline could produce the same result.</p><aside class='advice'><strong>Next check</strong>Compare enabled extensions, deployment revision and credentials with the intended profile. Repeat discovery with the same identity.</aside><aside class='advice'><strong>Next check</strong>Compare equivalent identities, deployments and inputs. Boundaries describe observed contract transitions only.</aside></section><section id='s2'><div class='head'><div class='row'><span class='num'>02</span><h2>After repair</h2></div><span class='tag ok'>fixed</span></div><p><strong>Verification · fixed</strong></p><div class='scroll' tabindex='0'><table><thead><tr><th scope='col'>Observation</th><th scope='col'>Before</th><th scope='col'>After</th></tr></thead><tbody><tr><td>middleware</td><td>2 tools · 0 short · 0 required missing</td><td>2 tools · 0 short · 0 required missing</td></tr><tr><td>origin</td><td>2 tools · 0 short · 0 required missing</td><td>2 tools · 0 short · 0 required missing</td></tr><tr><td>public</td><td>1 tools · 1 short · 1 required missing</td><td>2 tools · 0 short · 0 required missing</td></tr></tbody></table></div><div class='scroll' tabindex='0'><table><thead><tr><th scope='col'>Rule</th><th scope='col'>Before</th><th scope='col'>After</th></tr></thead><tbody><tr><td>public / missing search</td><td>1 advertised, minimum 2, 1 required names absent</td><td>Passed</td></tr><tr><td>public / tool count below minimum</td><td>1 advertised, minimum 2, 1 required names absent</td><td>Passed</td></tr></tbody></table></div><aside class='advice'><strong>Next check</strong>Only the compared checks are covered. Confirm identity, workload and deployment equivalence separately.</aside></section><div class="foot"><span>MCPedge · Local analysis · No network required</span><a href="#top">Back to top ↑</a></div></main></body></html>

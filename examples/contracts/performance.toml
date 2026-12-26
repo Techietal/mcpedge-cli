@@ -1,0 +1,18 @@
+version = 1
+check = "performance"
+streaming = true
+runs = 5
+slow_ms = 100
+late_ms = 150
+
+[[checkpoint]]
+name = "origin"
+url_env = "ORIGIN_URL"
+
+[[checkpoint]]
+name = "middleware"
+url_env = "MIDDLEWARE_URL"
+
+[[checkpoint]]
+name = "nginx"
+url_env = "PROXY_URL"

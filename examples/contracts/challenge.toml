@@ -1,0 +1,14 @@
+version = 1
+check = "challenge"
+
+[[checkpoint]]
+name = "origin"
+url_env = "ORIGIN_URL"
+
+[[checkpoint]]
+name = "gateway"
+url_env = "GATEWAY_URL"
+
+[[checkpoint]]
+name = "public"
+url_env = "PUBLIC_URL"
