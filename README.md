@@ -14,6 +14,10 @@ Download your platform ZIP and matching `.zip.sha256` from the release. [Verify 
 | Linux x64 | [ZIP](https://github.com/Techietal/mcpedge-cli/releases/download/v0.3.0-beta.1/mcpedge-0.3.0-beta.1-linux-x64.zip) · [SHA-256](https://github.com/Techietal/mcpedge-cli/releases/download/v0.3.0-beta.1/mcpedge-0.3.0-beta.1-linux-x64.zip.sha256) | CI passed, manual testing pending |
 | Windows x64 | [ZIP](https://github.com/Techietal/mcpedge-cli/releases/download/v0.3.0-beta.1/mcpedge-0.3.0-beta.1-windows-x64.zip) · [SHA-256](https://github.com/Techietal/mcpedge-cli/releases/download/v0.3.0-beta.1/mcpedge-0.3.0-beta.1-windows-x64.zip.sha256) | Experimental. CI passed, manual testing pending |
 
+## Try it with Playwright MCP
+
+Drop `--caps pdf` and Playwright MCP still starts, but `browser_pdf_save` disappears. [Run the live demo](examples/playwright/README.md) to watch MCPedge catch the missing tool and verify its return against the original baseline. It uses local servers and never calls a browser tool.
+
 ## A live permission change
 
 On Atlas Research MCP, a temporary read grant changed one client’s catalog from five tools to six. Removing the grant returned it to five. MCPedge identified `list_documents` as missing against the six-tool baseline. [Replay the comparison offline](docs/permission-change.md#replay-the-comparison-offline) to see why the original five-tool baseline still passed.
